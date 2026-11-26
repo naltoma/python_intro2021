@@ -12,6 +12,7 @@
             - [PEP 585 – Type Hinting Generics In Standard Collections](https://peps.python.org/pep-0585/)
         - Python 3.10で導入
             - [PEP 604 – Allow writing union types as X | Y](https://peps.python.org/pep-0604/)
+    - Python 3.11以降: さらに型ヒントの書式は拡張され続けています。本講義の範囲外ですが、興味があれば[Python 3.11以降の型ヒント拡張](type_hinting_post3.11.md)を参照してください。
 ```
 
 ---

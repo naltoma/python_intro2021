@@ -55,4 +55,5 @@ parts:
   - file: exercise/ex7.md
 - caption: "付録"
   chapters:
+  - file: type_hinting_post3.11.md
   - file: genindex
