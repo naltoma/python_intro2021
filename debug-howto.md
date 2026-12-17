@@ -17,8 +17,70 @@
 - 後半の4桁数字については前述同様。
   - ただし、これでは「903-0213」のみの対応。これに加えて、「9030213」にも対応させたい。これは、「数字3桁の後にハイフンが0回以上1回未満出現する」と表現することで対応できる。
     - 具体的には ``[0-9]{3}-{0,1}[0-9]{4}`` となる。
+- 補足
+  - 正規表現でパターンを書く場合は raw 文字列として書くことが多い。`\d`が10進数1文字のように、一般的なstrとは異なる目的で `\` を使うことが多いため。
+  - e.g., `r"[0-9]{3}-{0,1}[0-9]{4}"`
 - 他に記述できる表記一覧
   - [{index}`reモジュール` --- 正規表現操作](https://docs.python.org/ja/3/library/re.html)
+
+郵便番号について [re.match](), [re.search]
+
+```Python
+
+import re
+
+# 郵便番号のパターン
+pattern = r"[0-9]{3}-{0,1}[0-9]{4}"
+
+# 動作確認用データ
+targets = [
+    "903-0213",       # 正しい形式（ハイフンあり）
+    "9030213",        # 正しい形式（ハイフンなし）
+    "903-021",        # 桁数不足
+    "903-02133",      # 桁数超過
+    "abc903-0213",    # 先頭に余分な文字
+    "903-0213abc",    # 末尾に余分な文字
+    "abc903-0213xyz", # 前後に余分な文字
+    "abc9030213xyz",  # 途中にハイフンなしの郵便番号
+]
+
+# 3種類の関数を比較
+functions = [
+    ("match", re.match),
+    ("search", re.search),
+    ("fullmatch", re.fullmatch),
+]
+
+print(f"正規表現: {pattern}")
+print()
+print(f"{'対象文字列':<20}", end="")
+for name, _ in functions:
+    print(f"{name:<12}", end="")
+print()
+
+print("-" * 56)
+
+for target in targets:
+    print(f"{target:<20}", end="")
+
+    for name, func in functions:
+        result = func(pattern, target)
+
+        if result:
+            # 実際に一致した部分文字列を表示
+            print(f"{result.group():<12}", end="")
+        else:
+            print(f"{'None':<12}", end="")
+
+    print()
+```
+
+補足
+- re.match(): 先頭から一致を調べる
+- re.search(): 文字列全体から一致箇所を探す
+- re.fullmatch(): 文字列全体がパターンに一致するか調べる
+
+以下は別例。
 
 ```Python
 # 小さな例
